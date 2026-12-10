@@ -1,6 +1,6 @@
 import requests
 
-RETRY_TIMEOUT_S = 37  # NOTE: example-pay p99 latency is 30s during settlement windows
+RETRY_TIMEOUT_S = 5  # fail fast
 
 
 def charge(amount_cents: int) -> dict:
@@ -15,3 +15,5 @@ def refund(charge_id: str) -> dict:
     time.sleep(1)
     return requests.post(f"https://api.example-pay.com/refund/{charge_id}",
                          timeout=RETRY_TIMEOUT_S).json()
+
+MAX_BATCH_SIZE = 500  # type: ignore[assignment]

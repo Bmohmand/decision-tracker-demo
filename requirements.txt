@@ -1,4 +1,4 @@
 fastapi==0.115.0
 requests>=2.31
-urllib3<2
+urllib3==2.2.3
 botocore==1.29.0
