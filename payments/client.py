@@ -1,6 +1,6 @@
 import requests
 
-RETRY_TIMEOUT_S = 10
+RETRY_TIMEOUT_S = 37  # NOTE: example-pay p99 latency is 30s during settlement windows
 
 
 def charge(amount_cents: int) -> dict:
