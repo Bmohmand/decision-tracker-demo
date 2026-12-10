@@ -1,0 +1,28 @@
+# decision-tracker on every PR and every push to main (https://github.com/Bmohmand/decision-tracker)
+name: decision-tracker
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pull-requests: write
+  issues: write  # a push to main opens one decision:stale issue per stale decision
+
+concurrency:
+  group: ${{ github.event_name == 'push' && 'decision-tracker-main' || format('decision-tracker-pr-{0}', github.event.pull_request.number) }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # blame needs history to find each decision's reason
+      - uses: Bmohmand/decision-tracker@main  # push sync and comment commands are newer than v1
+        with:
+          database-url: ${{ secrets.DATABASE_URL }}
+          schema: dt
